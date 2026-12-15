@@ -1,0 +1,810 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+:root {
+    --maroon: #702d3c;
+    --deep-maroon: #4d1d2a;
+    --blush: #f3d9d7;
+    --pink: #d99c9e;
+    --ivory: #fff9ef;
+    --gold: #b78b52;
+    --dark-gold: #896335;
+    --background: #f4e9dd;
+}
+
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: #76542e;
+    overflow: hidden;
+}
+
+button {
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: white;
+    padding: 13px 25px;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 1px;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--dark-gold);
+    transform: translateY(-3px);
+}
+
+/* ENVELOPE */
+
+.opening-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--background);
+    padding: 20px;
+    transition: opacity 1s, visibility 1s;
+}
+
+.opening-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.envelope {
+    width: min(500px, 90vw);
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    background: var(--cream);
+    border: 3px double var(--gold);
+    box-shadow: 0 15px 50px #9b805044;
+    animation: envelopeEntry 1.2s ease;
+}
+
+.envelope-content p {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.envelope h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 9vw, 70px);
+    font-weight: 400;
+    color: var(--dark-gold);
+    margin: 35px 0;
+}
+
+/* MAIN DECK */
+
+.deck {
+    position: fixed;
+    inset: 0;
+    display: none;
+    background: var(--background);
+    overflow: hidden;
+}
+
+.deck.show {
+    display: block;
+}
+
+/* INDIVIDUAL PAGES */
+
+.page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px 95px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(70px) scale(0.97);
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s ease,
+        visibility 0.65s;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0) scale(1);
+    z-index: 2;
+}
+
+.page.exit-left {
+    transform: translateX(-70px) scale(0.97);
+    opacity: 0;
+}
+
+.page-content {
+    width: min(100%, 950px);
+    max-height: 100%;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+    text-align: center;
+    padding: 45px 25px;
+    background: radial-gradient(circle, #fffdf7, #f0e4ce);
+    border: 10px double var(--gold);
+    box-shadow: 0 12px 40px #9b805522;
+    animation: contentEntry 0.8s ease;
+}
+
+.page-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.page-content::-webkit-scrollbar-thumb {
+    background: var(--gold);
+}
+
+/* COMMON DESIGN */
+
+.ganesha {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.welcome,
+.section-label {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 9vw, 95px);
+    font-weight: 400;
+    color: var(--dark-gold);
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    font-family: 'Cinzel', serif;
+    font-size: 35px;
+}
+
+.line {
+    width: 110px;
+    height: 2px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(23px, 5vw, 36px);
+    color: var(--dark-gold);
+    margin-bottom: 22px;
+}
+
+.message,
+.section-description {
+    max-width: 500px;
+    margin: 20px auto;
+    line-height: 2;
+    font-size: 14px;
+    color: #8c765b;
+}
+
+.date {
+    margin-top: 25px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.venue {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+/* EVENTS */
+
+.event-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.event-card,
+.venue-card {
+    width: min(320px, 100%);
+    padding: 30px 20px;
+    background: #f9f1e3;
+    border: 1px solid var(--gold);
+    transition: 0.4s;
+}
+
+.event-card:hover,
+.venue-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px #9b805522;
+}
+
+.event-icon {
+    font-size: 38px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.event-card h3,
+.venue-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    margin-bottom: 15px;
+    color: var(--dark-gold);
+}
+
+.event-card p,
+.venue-card p {
+    font-size: 13px;
+    line-height: 2;
+}
+
+.event-date {
+    font-weight: 600;
+    color: var(--dark-gold);
+}
+
+/* COUNTDOWN */
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 40px auto;
+}
+
+.countdown div {
+    min-width: 100px;
+    padding: 22px 12px;
+    border: 1px solid var(--gold);
+    background: var(--cream);
+}
+
+.countdown span {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    color: var(--dark-gold);
+}
+
+.countdown p {
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+
+/* GALLERY */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 180px));
+    justify-content: center;
+    gap: 15px;
+    margin: 30px auto;
+    width: 100%;
+}
+
+.gallery-item {
+    width: 100%;
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(145deg, #f3d9d7, #fffaf0);
+    border: 1px solid var(--pink);
+    border-radius: 8px;
+    color: var(--maroon);
+    font-size: 45px;
+    transition: 0.4s;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item:hover {
+    transform: scale(1.03);
+}
+
+@media (max-width: 600px) {
+    .gallery-item {
+        height: 140px;
+    }
+}
+
+
+/* VENUE */
+
+.venue-card {
+    margin: 30px auto;
+}
+
+.closing-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    margin-top: 35px;
+}
+
+.demo-note {
+    color: #a1845b;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin: 15px;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    align-items: center;
+    gap: 20px;
+    z-index: 20;
+}
+
+.deck.show .navigation {
+    display: flex;
+}
+
+.navigation button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 20px;
+    margin: 0;
+}
+
+.navigation button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.page-indicators {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #c7b18d;
+    transition: 0.3s;
+}
+
+.dot.active {
+    background: var(--dark-gold);
+    transform: scale(1.5);
+}
+
+.page-counter {
+    position: fixed;
+    right: 25px;
+    bottom: 32px;
+    z-index: 20;
+    font-size: 11px;
+    letter-spacing: 2px;
+    display: none;
+    color: var(--dark-gold);
+}
+
+.deck.show .page-counter {
+    display: block;
+}
+
+/* ANIMATIONS */
+
+@keyframes envelopeEntry {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes contentEntry {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .page {
+        padding: 18px 12px 90px;
+    }
+
+    
+.page-content {
+    width: min(100%, 1000px);
+    height: min(760px, calc(100dvh - 125px));
+    min-height: 0;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 35px 30px;
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(circle at top left, #fff4ed, transparent 55%),
+        linear-gradient(145deg, #fffaf2, #f6e5e3);
+
+    border: 3px solid #b78b52;
+    outline: 1px solid #702d3c;
+    outline-offset: 5px;
+
+    box-shadow: 0 15px 45px #702d3c25;
+    border-radius: 5px;
+    scrollbar-width: thin;
+}
+
+.page-content > * {
+    flex-shrink: 0;
+}
+
+.page {
+    padding: 45px 25px 90px;
+    background:
+        radial-gradient(circle at 15% 15%, #f7dedd, transparent 35%),
+        radial-gradient(circle at 85% 85%, #ead9c7, transparent 35%),
+        #f4e9dd;
+}
+
+
+    .page-counter {
+        right: 12px;
+        bottom: 29px;
+        font-size: 9px;
+    }
+
+    .gallery-item {
+        height: 120px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ROYAL WEDDING COLOUR THEME */
+
+body {
+    background: var(--background);
+    color: var(--maroon);
+}
+
+.opening-screen {
+    background:
+        radial-gradient(circle at center, #fff4e8, #e8c9c5);
+}
+
+.envelope {
+    background: linear-gradient(145deg, #fffaf0, #f3d9d7);
+    border: 3px double var(--maroon);
+    box-shadow: 0 20px 60px #702d3c30;
+    border-radius: 8px;
+}
+
+.envelope-content h1,
+.hero h1 {
+    color: var(--maroon);
+}
+
+.envelope-content p,
+.welcome,
+.section-label {
+    color: var(--dark-gold);
+}
+
+button {
+    background: var(--maroon);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+}
+
+button:hover {
+    background: var(--deep-maroon);
+}
+
+.event-card,
+.venue-card {
+    background: linear-gradient(145deg, #fffaf0, #f3e1df);
+    border: 1px solid var(--pink);
+    border-radius: 8px;
+}
+
+.event-card h3,
+.venue-card h3 {
+    color: var(--maroon);
+}
+
+.countdown div {
+    background: linear-gradient(145deg, #fffaf0, #f3d9d7);
+    border: 1px solid var(--pink);
+    border-radius: 8px;
+}
+
+.countdown span {
+    color: var(--maroon);
+}
+
+.gallery-item {
+    background: linear-gradient(145deg, #f3d9d7, #fffaf0);
+    color: var(--maroon);
+    border: 1px solid var(--pink);
+    border-radius: 8px;
+}
+
+.navigation button {
+    background: var(--maroon);
+}
+
+.dot.active {
+    background: var(--maroon);
+}
+
+.page-counter {
+    color: var(--maroon);
+}
+
+.ganesha,
+.event-icon {
+    color: var(--maroon);
+}
+
+.closing-title {
+    color: var(--maroon);
+}
+
+/* MUSIC CONTROL */
+
+.music-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 50;
+    border-radius: 30px;
+    padding: 11px 17px;
+    font-size: 11px;
+    background: var(--maroon);
+    box-shadow: 0 5px 15px #702d3c30;
+}
+
+.music-toggle:hover {
+    transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+    .music-toggle {
+        top: 10px;
+        right: 10px;
+        font-size: 9px;
+        padding: 9px 12px;
+    }
+}
+
+.ganesha {
+    font-family: 'Noto Sans Kannada', sans-serif;
+    font-size: clamp(18px, 4vw, 26px);
+    line-height: 1.8;
+    text-align: center;
+    color: var(--maroon);
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    overflow: visible;
+    padding: 8px;
+}
+
+/* MOBILE PAGE VISIBILITY FIX */
+@media screen and (max-width: 600px) {
+
+    .page {
+        padding: 15px 10px 85px !important;
+        align-items: flex-start;
+    }
+
+    .page-content {
+        width: 100% !important;
+        height: calc(100dvh - 120px) !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        padding: 25px 15px !important;
+        overflow-y: auto !important;
+        justify-content: flex-start !important;
+        box-sizing: border-box;
+    }
+
+    .page-content h1,
+    .page-content h2,
+    .page-content h3,
+    .page-content p {
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    .page-content > * {
+        flex-shrink: 0;
+    }
+
+    .navigation {
+        bottom: 12px !important;
+    }
+}
+
+
+/* MOBILE NAME ALIGNMENT */
+
+@media screen and (max-width: 600px) {
+    .hero h1 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        text-align: center;
+    }
+
+    .hero h1 span {
+        display: block;
+        margin: 0;
+    }
+}
+
+/* WELCOME PAGE - MOBILE NAME ALIGNMENT */
+
+@media screen and (max-width: 600px) {
+    #openingScreen h1 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 5px;
+    }
+
+    #openingScreen h1 span {
+        display: block;
+        margin: 0;
+    }
+}
+
+/* FLOWER FALLING ANIMATION */
+
+.flower-particle {
+    position: fixed;
+    top: -40px;
+    z-index: 9999;
+    pointer-events: none;
+    animation: flowerFall linear forwards;
+    opacity: 0;
+}
+
+@keyframes flowerFall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+.gallery-item {
+    overflow: hidden;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.gallery-item {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Adjust second wedding photo */
+.gallery-item:nth-child(2) img {
+    object-position: center 45%;
+}
+
+/* Adjust second wedding photo */
+.gallery-item:nth-child(3) img {
+    object-position: center 69%;
+}
+
+/* Adjust second wedding photo */
+.gallery-item:nth-child(1) img {
+    object-position: center 42%;
+}
+
+/* Adjust second wedding photo */
+.gallery-item:nth-child(4) img {
+    object-position: center 46%;
+}
+
+
+
+
+
